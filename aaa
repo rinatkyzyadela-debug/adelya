@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Adas — Suggest a Reel</title>
+  <style>
+    :root {
+      --pink: #e85d91;
+      --pale-pink: #fff0f5;
+      --ink: #38252d;
+      --muted: #765f68;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      background: var(--pale-pink);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: clamp(24px, 6vw, 48px);
+      background: var(--white);
+      border: 1px solid #f7d8e4;
+      border-radius: 24px;
+      box-shadow: 0 16px 48px #8b31501a;
+    }
+
+    .brand {
+      color: var(--pink);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.1;
+    }
+
+    p { color: var(--muted); }
+
+    label, legend {
+      display: block;
+      margin: 20px 0 8px;
+      font-weight: 700;
+    }
+
+    textarea, input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #e8cbd6;
+      border-radius: 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    textarea { min-height: 130px; resize: vertical; }
+
+    textarea:focus, input:focus {
+      outline: 3px solid #e85d9140;
+      border-color: var(--pink);
+    }
+
+    fieldset {
+      margin: 20px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .choice input { margin-top: 5px; accent-color: var(--pink); }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--pink);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover { background: #d84b80; }
+
+    .note, #success {
+      font-size: .9rem;
+    }
+
+    #success {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--pale-pink);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">ASK ADAS ✿</div>
+    <h1>What should I make next?</h1>
+    <p>Share an idea for a future Reel. You can leave it anonymously or include your details if you’d like to discuss it.</p>
+
+    <form id="idea-form">
+      <label for="idea">Your idea or suggestion</label>
+      <textarea id="idea" name="idea" required maxlength="1000"
+        placeholder="Tell me what you'd love to see…"></textarea>
+
+      <fieldset>
+        <legend>How would you like to share?</legend>
+        <label class="choice">
+          <input type="radio" name="sharing" value="anonymous" checked>
+          <span>Keep it anonymous</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="sharing" value="discuss">
+          <span>I’m happy to discuss it</span>
+        </label>
+      </fieldset>
+
+      <div id="contact-fields" hidden>
+        <label for="name">Name <span>(optional)</span></label>
+        <input id="name" name="name" type="text" autocomplete="name"
+          placeholder="Your name">
+
+        <label for="contact">Email or Instagram handle</label>
+        <input id="contact" name="contact" type="text"
+          placeholder="How Adas can reach you">
+      </div>
+
+      <p class="note">Please don’t include sensitive personal information.</p>
+      <button type="submit">Send my idea</button>
+      <div id="success" role="status">Thanks for the idea! This demo form isn’t connected yet, so your submission hasn’t been sent.</div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#idea-form");
+    const contactFields = document.querySelector("#contact-fields");
+    const success = document.querySelector("#success");
+
+    form.addEventListener("change", (event) => {
+      if (event.target.name === "sharing") {
+        contactFields.hidden = event.target.value !== "discuss";
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      success.style.display = "block";
+    });
+  </script>
+</body>
+</html>
